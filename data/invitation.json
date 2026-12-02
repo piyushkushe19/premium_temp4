@@ -1,0 +1,201 @@
+{
+  "couple": {
+    "groomName": "अनिकेत",
+    "brideName": "सायली",
+    "groomFullName": "चि. अनिकेत",
+    "brideFullName": "चि. सौ. कां. सायली",
+    "connector": "आणि",
+    "tagline": "नाते हे जन्मांतरीचे, परमेश्वराने जुळविलेले...",
+    "openingBlessing": "॥ श्री गणेशाय नमः ॥\n॥ श्री दत्तगुरु प्रसन्न ॥ ॥ श्री कुलदैवत प्रसन्न ॥\n॥ श्री जननी प्रसन्न ॥\n\nवक्रतुंड महाकाय सूर्यकोटी समप्रभ ।\nनिर्विघ्नम् कुरुमे देव सर्वकार्येषु सर्वदा ॥\n\nनाते हे जन्मांतरीचे, परमेश्वराने जुळविलेले...\nदोन जीवांचे अनोखे मिलन, स्वप्नपूर्तीचा हा शुभदिन!",
+    "welcomeMessage": "एकत्र येऊन आशीर्वाद द्यावेत, हीच नम्र विनंती."
+  },
+
+  "families": {
+    "brideParents": "श्री. चंद्रकांत आत्माराम मोरे व सौ. वर्षा चंद्रकांत मोरे",
+    "groomParents": "श्री. शामराव आबा घाडगे व सौ. संगीता शामराव घाडगे",
+    "brideDetails": "(श्री. चंद्रकांत आत्माराम मोरे व\nसौ. वर्षा चंद्रकांत मोरे यांची सुकन्या)\n\nमु. पो. शिवतर दत्तवाडी, ता. खेड,\nजि. रत्नागिरी",
+    "groomDetails": "(श्री. शामराव आबा घाडगे व\nसौ. संगीता शामराव घाडगे यांचे द्वितीय चिरंजीव)\n\nमु. पो. चिखलहोल,\nता. खानापूर, जि. सांगली"
+  },
+
+  "wedding": {
+    "date": "2026-11-26",
+    "displayDate": "२६ नोव्हेंबर २०२६",
+    "day": "गुरुवार",
+    "time": "दुपारी १२:१५ वा.",
+    "dateTime": "2026-11-26T12:15:00+05:30",
+    "countdownEnabled": true
+  },
+
+  "venue": {
+    "name": "वडार भवन",
+    "address": "वडार भवन, पहिला मजला,\nमोराज रेसिडेन्सी जवळ, सीवूड्स गार्डन शेजारी,\nसेक्टर १६, सानपाडा, नवी मुंबई,\nमहाराष्ट्र – ४०० ७०५\n\nसर्व मंगल विधी हॉलवर होतील",
+    "city": "नवी मुंबई",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Vadar%20Bhavan%2C%20Sector%2016%2C%20Sanpada%2C%20Navi%20Mumbai%2C%20Maharashtra%20400705",
+    "mapEmbedUrl": "https://maps.google.com/maps?q=Vadar%20Bhavan%2C%20Sector%2016%2C%20Sanpada%2C%20Navi%20Mumbai%2C%20Maharashtra%20400705&z=15&output=embed",
+    "title": "विवाह स्थळ"
+  },
+
+  "events": [
+    {
+      "name": "हळदी समारंभ",
+      "date": "2026-11-25",
+      "displayDate": "२५ नोव्हेंबर २०२६",
+      "day": "बुधवार",
+      "month": "नोव्हेंबर",
+      "dayNumber": "२५",
+      "year": "२०२६",
+      "time": "सायं. ६ ते १० वा.",
+      "venue": "चेरेश्वर मंदिर शेड, ट्रॉम्बे कोळीवाडा",
+      "address": "चेरेश्वर मंदिर शेड, ट्रॉम्बे कोळीवाडा",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E0%A4%9A%E0%A5%87%E0%A4%B0%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%20%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%20%E0%A4%B6%E0%A5%87%E0%A4%A1%2C%20%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%89%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%B3%E0%A5%80%E0%A4%B5%E0%A4%BE%E0%A4%A1%E0%A4%BE",
+      "description": "पिवळसर हळदीचा रंग हा सये,\nनववधूच्या लावण्याला चढेल नवा साज...\nआमच्या लाडक्या सायलीच्या\n हळदीच्या सोहळ्याला,\nनक्की या तुम्ही आज!",
+      "image": "assets/images/section6/couple.webp",
+      "theme": "haldi",
+      "showMapPage": false,
+      "enabled": true
+    },
+    {
+      "name": "मेहंदी सोहळा",
+      "date": "2026-12-09",
+      "displayDate": "९ डिसेंबर २०२६",
+      "time": "दुपारी ३:०० वा.",
+      "venue": "",
+      "address": "",
+      "description": "हातावर रंगेल मेंदीची नक्षी,\nअन् प्रीतीच्या या रंगाला सारेच होतील साक्षी...",
+      "image": "assets/images/section4/bride.webp",
+      "theme": "mehndi",
+      "showMapPage": false,
+      "enabled": false
+    },
+    {
+      "name": "शुभविवाह",
+      "date": "2026-11-26",
+      "displayDate": "२६ नोव्हेंबर २०२६",
+      "day": "गुरुवार",
+      "month": "नोव्हेंबर",
+      "dayNumber": "२६",
+      "year": "२०२६",
+      "time": "दुपारी १२:१५ वा.",
+      "venue": "",
+      "address": "",
+      "description": "मंगलाष्टकांच्या सुरावटीत,\nअक्षतांच्या वर्षावात,\nसात जन्मांच्या नात्याची गाठ\n बांधणार आहोत आम्ही...✨\nया मंगलक्षणी आपली उपस्थिती आणि आशीर्वाद लाभावेत ही नम्र विनंती!\n\nशालिवाहन शके १९४८, कार्तिक मासे कृष्ण पक्ष द्वितीया, मृग नक्षत्रे, सिद्ध योगे",
+      "image": "assets/images/entry/couple.webp",
+      "theme": "floral",
+      "showMapPage": true,
+      "enabled": true
+    },
+    {
+      "name": "स्वागत समारंभ",
+      "date": "2026-11-26",
+      "displayDate": "२६ नोव्हेंबर २०२६",
+      "day": "गुरुवार",
+      "month": "नोव्हेंबर",
+      "dayNumber": "२६",
+      "year": "२०२६",
+      "time": "दुपारी १:१५ ते ३:०० वा.",
+      "venue": "",
+      "address": "",
+      "description": "नवदाम्पत्याला देण्यासाठी आशीर्वाद अन् शुभेच्छा,\nस्नेहभोजनासाठी उपस्थित राहण्याची आहे आमची सदिच्छा!",
+      "image": "assets/images/section5/couple.webp",
+      "theme": "reception",
+      "showMapPage": false,
+      "enabled": true
+    }
+  ],
+
+  "extras": [
+    {
+      "title": "आमची प्रेमकहाणी",
+      "message": "पहिल्या भेटीपासून\nआयुष्यभराच्या साथीपर्यंत,\nप्रेम आणि हास्याने भरलेला\nआमचा प्रवास...\nआता एका नव्या अध्यायाची सुरुवात!",
+      "image": "assets/images/entry/couple.webp",
+      "layout": "cutout",
+      "enabled": false
+    },
+    {
+      "title": "आठवणींचे क्षण",
+      "message": "मनाच्या कोपऱ्यात जपलेले\nकाही सुंदर क्षण,\nआणि आपल्या सोबतीने घडणाऱ्या\nअनेक नव्या आठवणी...",
+      "image": "assets/images/entry/couple.webp",
+      "layout": "frame",
+      "enabled": false
+    }
+  ],
+
+  "gallery": {
+    "enabled": false,
+    "title": "आठवणींचे क्षण",
+    "images": [
+      "assets/images/entry/couple.webp",
+      "assets/images/section4/bride.webp",
+      "assets/images/section5/couple.webp",
+      "assets/images/section6/couple.webp"
+    ]
+  },
+
+  "thankyou": {
+    "message": "वरील विनंतीस मान देऊन अगत्य येण्याची कृपा करावी.",
+    "heading": "आपले स्नेहांकित",
+    "names": "श्री. चंद्रकांत आत्माराम मोरे\nसौ. वर्षा चंद्रकांत मोरे\nसमस्त मोरे परिवार",
+    "contactLabel": "संपर्क क्रमांक :",
+    "closing": "धन्यवाद!"
+  },
+
+  "contact": {
+    "groomPhone": "+917045400945",
+    "bridePhone": "+917738356399",
+    "whatsappNumber": "+917045400945",
+    "contacts": [
+      { "name": "सूरज चंद्रकांत मोरे", "phone": "+917045400945" },
+      { "name": "चंद्रकांत आत्माराम मोरे", "phone": "+917738356399" }
+    ]
+  },
+
+  "media": {
+    "backgroundMusic": "assets/music/wedding.mp3",
+    "musicStart": 0,
+    "musicEnd": 0,
+    "heroImage": "assets/images/entry/couple.webp",
+    "groomImage": "assets/images/entry/couple.webp",
+    "brideImage": "assets/images/section4/bride.webp",
+    "introVideo": "",
+    "doorBadge": "assets/images/entry/badge.webp",
+    "invitedBadge": "assets/images/entry/invited.webp"
+  },
+
+  "labels": {
+    "scratchHint": "तारीख पाहण्यासाठी स्क्रॅच करा",
+    "scratchCover": "✦ येथे स्क्रॅच करा ✦",
+    "scrollDown": "खाली स्क्रोल करा",
+    "viewOnMaps": "गुगल मॅप्सवर पहा",
+    "viewRoute": "गुगल मॅप्सवर पहा",
+    "days": "दिवस",
+    "hours": "तास",
+    "mins": "मिनिटे",
+    "secs": "सेकंड",
+    "married": "शुभविवाह संपन्न! 💐",
+    "receptionVenueTitle": "स्वागत समारंभ स्थळ",
+    "rsvp": "WhatsApp वर उपस्थिती कळवा"
+  },
+
+  "design": {
+    "namesFont": "kalam",
+    "namesFontEn": "design",
+    "textFont": "design",
+    "textFontEn": "design"
+  },
+
+  "settings": {
+    "language": "mr",
+    "metaTitle": "सायली आणि अनिकेत - शुभविवाह निमंत्रण",
+    "metaDescription": "💐 प्रेम, आनंद आणि नव्या नात्यांच्या या मंगल सोहळ्याचे स्नेहपूर्वक निमंत्रण… आपली उपस्थिती आणि आशीर्वाद लाभावेत, हीच मनःपूर्वक इच्छा! 💍✨🙏",
+    "showDoor": true,
+    "showCountdown": true,
+    "scratchCard": true,
+    "showEvents": true,
+    "showGallery": false,
+    "showMap": true,
+    "showFamilyDetails": true,
+    "showMusic": true,
+    "showRSVP": false,
+    "utcOffsetMinutes": 330
+  }
+}

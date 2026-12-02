@@ -1,0 +1,348 @@
+/* Golden Gate Maharashtrian Wedding: brass doors, sunset mandap, maroon lettering.
+   A rule-by-rule port of the original Marathi design (same sizes, spacing and artwork placement);
+   English uses the English design's Klaristha and Great Vibes. */
+:root { --primary-color: #800000; --secondary-color: #41040c; --bg-color: #fdfbf7; --text-dark: #333; --sb-accent: #800000; }
+
+html, body { touch-action: manipulation; }
+body.sb {
+    margin: 0; padding: 0; min-height: 100vh; display: flex; justify-content: center;
+    background-color: #1a1a1a; color: var(--text-dark); font-family: var(--sb-font-text); line-height: normal;
+}
+body.sb.doors-locked { overflow: hidden; height: 100vh; height: 100svh; }
+body.sb.doors-locked .app-wrapper { height: 100vh; height: 100svh; }
+.app-wrapper { width: 100vw; max-width: 500px; background-color: var(--bg-color); position: relative; box-shadow: 0 0 30px rgba(0, 0, 0, .8); overflow: hidden; }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, h5, h6 { font-family: var(--sb-font-title); color: var(--primary-color); line-height: 1.6; }
+.couplenames { font-family: var(--sb-font-names); font-size: clamp(1.8rem, 9.2vw, 2.5rem) !important; font-weight: 600; }
+/* Marathi and Hindi couple names in the host's chosen lettering (css/name-lettering.css; the word between them stays in Gotu). */
+body.sb[data-lang='mr'] .couplenames, body.sb[data-lang='hi'] .couplenames { font-family: var(--names-dev); font-weight: var(--names-dev-weight); font-size: clamp(1.85rem, 9.4vw, 2.6rem) !important; }
+.couplenames .connector { font-family: var(--sb-font-text); font-size: clamp(1.05rem, 5.2vw, 1.5rem) !important; font-weight: normal; }
+body[data-lang='en'] .couplenames { font-size: clamp(2.1rem, 10.8vw, 3rem) !important; line-height: 1.25; }
+body[data-lang='en'] .couplenames .connector { font-size: clamp(.95rem, 4.6vw, 1.3rem) !important; font-style: italic; }
+
+/* ---------- Sections ---------- */
+.hero-section {
+    height: 100vh; height: 100svh; display: flex; justify-content: center; align-items: center; flex-direction: column;
+    position: relative; text-align: center; overflow: hidden; width: 100%; padding: 50px 20px;
+    background-color: #f4dad4; background-repeat: no-repeat; background-size: cover; background-position: top center;
+}
+.hero-section.hero1 { background-image: url('../images/section1/back.webp'); }
+.hero-section.hero2 { background-image: url('../images/section2/back.webp'); background-color: #f4dad4; }
+.hero-section.hero4 { background-image: url('../images/section4/back.webp'); }
+.hero-section.hero5 { background-image: url('../images/section5/back.webp'); }
+.hero-section.hero6 { background-image: url('../images/section6/back.webp'); }
+.hero-section .topimg { position: absolute; top: 0; left: 0; width: 100%; }
+.hero-section .names { font-family: var(--sb-font-text); }
+
+.hero-content { position: relative; z-index: 2; text-align: center; margin-top: -55px; padding: 48px 10px; max-width: 90%; }
+.hero-content h1 { font-family: var(--sb-font-title); font-size: clamp(2rem, 9.6vw, 2.5rem); margin: 0 0 1rem; color: #800000; text-shadow: 2px 2px 4px rgba(0, 0, 0, .1); line-height: 1; }
+.hero-content h3 { font-family: var(--sb-font-text); font-size: clamp(.8rem, 3.65vw, .9rem); font-weight: 400; line-height: 1.1; margin-bottom: 2rem; }
+body:not([data-lang='en']) .hero-content h3 { line-height: 1.45; }
+body[data-lang='en'] .hero-content h1 { font-weight: 600; font-size: clamp(2.2rem, 10.8vw, 2.8rem); }
+body[data-lang='en'] .hero-content h3 { font-size: clamp(.88rem, 4.1vw, 1rem); line-height: 1.2; font-weight: 500; }
+.hero-content.haldi-text { margin-top: -150px; }
+.hero-content.haldi-text h1 { font-size: clamp(2.3rem, 11.6vw, 3rem); }
+
+/* Day | month / date / year | time */
+.hero-content .datetime { display: flex; align-items: center; color: #800000; text-transform: uppercase; justify-content: center; }
+.hero-content .datetime .day { width: clamp(80px, 25.4vw, 99px); border-top: 1px solid; border-bottom: 1px solid; font-size: clamp(.7rem, 3.3vw, .8rem); }
+.hero-content .datetime .day-num { font-size: clamp(1.6rem, 8.2vw, 2rem); line-height: .5; color: #800000; padding: 0 4px; font-weight: bold; }
+body[data-lang='en'] .hero-content .datetime { font-family: var(--sb-font-text); }
+body[data-lang='en'] .hero-content .datetime .day-num { font-size: clamp(1.8rem, 9.4vw, 2.3rem); }
+/* The tithi under the wedding date (optional; left empty, it is not shown). It stays between the side flowers. */
+.gg-tithi { max-width: min(var(--sb-place-width, 300px), 100%); margin: 8px auto 0; font-family: var(--sb-font-text); font-size: .8rem; line-height: 1.4; color: #800000; }
+
+/* ---------- Side decorations ---------- */
+.side-images { position: absolute; top: -3%; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: space-around; z-index: 1; width: 120px; }
+.side-images img { height: auto; position: relative; }
+.side-images.side-left { left: 3%; }
+.side-images.side-right { right: 3%; }
+.side-images.side-left .img2 { rotate: 20deg; left: -50%; }
+.side-images.side-left .img3 { rotate: 58deg; left: -50%; top: -5%; }
+.side-images.side-left .img4 { rotate: 20deg; left: -50%; top: -9%; }
+.side-images.side-left .img5 { rotate: 58deg; left: -50%; top: -17%; }
+.side-images.side-right .img2 { rotate: -20deg; left: 50%; }
+.side-images.side-right .img3 { rotate: -58deg; left: 50%; top: -5%; }
+.side-images.side-right .img4 { rotate: -20deg; left: 50%; top: -9%; }
+.side-images.side-right .img5 { rotate: -58deg; left: 50%; top: -17%; }
+.hero1 .side-images .img1 { top: -11vh; }
+.hero4 .side-images.side-left .img1 { width: 106px; top: -20%; right: 22px; }
+.hero4 .side-images.side-right .img1 { width: 106px; left: 70px; top: -15%; }
+.hero5 .side-images { width: 41%; }
+.hero5 .side-images.side-left .img4 { rotate: 20deg; left: -50%; top: 37%; }
+.hero5 .side-images.side-right .img4 { top: 37%; }
+/* Locations stay between the side flowers of the mehndi and wedding scenes. */
+.hero1, .hero4 { --sb-place-width: 230px; }
+
+/* ---------- Photos ---------- */
+.bottom-scroll-container { position: absolute; bottom: 0; left: 0; width: 100%; text-align: center; z-index: 7; pointer-events: none; }
+.hero6 .bottom-scroll-container { width: 95%; left: 2.5%; }
+.hero4 .bottom-scroll-container { top: 67vh; top: 67svh; bottom: auto; }
+.scroll-scale-img { max-width: 250px; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .2)); }
+.hero4 .scroll-scale-img { max-width: 290px; }
+
+.rotating-bg {
+    position: absolute; top: 44%; left: 50%; width: 350px; height: 350px; z-index: 0; opacity: .4;
+    background: url('../images/section1/bg.svg') no-repeat center center / contain;
+    transform: translate(-50%, -50%); animation: sb-spin 40s linear infinite;
+}
+
+/* ---------- Entry ---------- */
+.start-section { display: flex; justify-content: center; align-items: center; background-image: url('../images/entry/bg.webp'); background-size: cover; background-position: center; }
+.sb .start-section.p-0 { justify-content: flex-start; padding: 13vh 12px calc(min(36vh, 250px) + 3vh) !important; padding: 13svh 12px calc(min(36svh, 250px) + 3svh) !important; }
+.sb .start-section .entry-text.mb-4 { margin: auto 0 !important; padding-bottom: 0 !important; max-width: 100%; }
+#entry .scroll-scale-img { max-height: 36vh; max-height: 36svh; }
+.entry-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.entry-text h3 { font-size: clamp(.76rem, 3.55vw, .9rem); }
+.entry-text .opening { font-family: var(--sb-font-text); }
+body[data-lang='en'] .entry-text .opening { font-size: clamp(.85rem, 3.95vw, 1rem); line-height: 1.4; }
+.date-text {
+    font-family: var(--sb-font-text); font-weight: bolder; font-size: 2rem;
+    background-image: linear-gradient(to bottom, #902220 0%, #800000 20%, #dc3545 60%, #feb68c 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #800000;
+}
+.arrows { width: 76px; height: 100px; position: absolute; left: 50%; margin-left: -30px; bottom: 27%; scale: .7; overflow: visible; }
+.arrows path { stroke: #800000; fill: transparent; stroke-width: 2px; animation: sb-arrow 2s infinite; }
+.arrows path.a1 { animation-delay: -1s; }
+.arrows path.a2 { animation-delay: -.5s; }
+
+/* ---------- Venues ---------- */
+.address-section { background-image: url('../images/entry/map.webp'); background-position: center; background-size: cover; }
+.address-section .hero-content { margin-top: 59px; padding: 47px 0; }
+.address-text { font-family: var(--sb-font-text); font-size: clamp(1rem, 4.9vw, 1.2rem); font-weight: 200; line-height: 1; margin-top: 15px; color: var(--primary-color); }
+.hero-content .address-text { color: var(--primary-color); }
+/* A second address on the page (optional): under the directions button, and the page makes room for it. */
+.address-section .venue-title2 { margin: 24px 0 0; }
+.address-section .venue-address2 { margin-bottom: 0; }
+.address-section:has(.venue-title2:not(.sb-empty), .venue-address2:not(.sb-empty)) .hero-content { margin-top: 0; padding-top: 12px; padding-bottom: 12px; }
+/* On small phones it needs a little more, so the last line stays clear of the RSVP button. */
+@media (max-height: 720px) {
+    .address-section:has(.venue-title2:not(.sb-empty), .venue-address2:not(.sb-empty)) .map-container { margin-top: 10px; }
+    .address-section:has(.venue-title2:not(.sb-empty), .venue-address2:not(.sb-empty)) .map-container iframe { height: 70px; }
+    .address-section:has(.venue-title2:not(.sb-empty), .venue-address2:not(.sb-empty)) .btn-directions { margin-top: 12px; padding: 9px 24px; }
+    .address-section:has(.venue-title2:not(.sb-empty), .venue-address2:not(.sb-empty)) .venue-title2 { margin-top: 14px; }
+    .address-section:has(.venue-title2:not(.sb-empty), .venue-address2:not(.sb-empty)) .venue-closing { margin-top: 10px; }
+}
+.address-text .pin { display: inline-block; width: .85em; height: 1em; margin-right: 4px; color: var(--primary-color); vertical-align: -.1em; }
+.address-text .pin svg { width: 100%; height: 100%; display: block; }
+.map-container { margin-top: 20px; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, .1); }
+.map-container iframe { display: block; width: 100%; height: 105px; border: none; border-radius: 10px; }
+.btn-directions {
+    display: block; width: fit-content; margin: 25px auto 0; background-color: var(--primary-color); color: #fff;
+    padding: 12px 30px; border-radius: 50px; text-decoration: none; font-family: var(--sb-font-text); font-size: .9rem; transition: all .3s ease;
+}
+.btn-directions:hover { opacity: .9; transform: scale(1.02); }
+
+/* ---------- The groom's and bride's pages (optional), as in the Shubhankar & Gauri design ---------- */
+/* Their names in the names' lettering, like the couple's names on the first page (the editor's "Lettering for the names"). */
+.sb .person-section .person-name { font-family: var(--sb-font-names); }
+body.sb[data-lang='mr'] .person-section .person-name, body.sb[data-lang='hi'] .person-section .person-name { font-family: var(--names-dev); font-weight: var(--names-dev-weight); }
+/* The palace arch (hero6), the name in the title lettering, the family in maroon, the photo at the bottom. */
+.sb .hero-content h3.person-details { font-size: clamp(1rem, 4.9vw, 1.2rem); line-height: 1.6; font-weight: 600; color: #800000; margin-bottom: 0; }
+body.sb[data-lang='en'] .hero-content h3.person-details { font-size: clamp(1rem, 4.7vw, 1.2rem); line-height: 1.45; }
+.person-section .scroll-scale-img { max-height: 40vh; max-height: 40svh; }
+/* The groom and the bride on one page ("One page" in the editor): the bride follows the groom after a gold line,
+   and their photos (when shown) stand side by side. */
+.gg-person-divider { display: none; }
+.gg-person + .gg-person { --gg-shift: 2; margin-top: 14px; }
+.gg-person + .gg-person .gg-person-divider { display: block; width: 110px; height: 2px; margin: 0 auto 12px; background: linear-gradient(90deg, transparent, #b8862f, transparent); }
+.gg-person-photos { display: flex; justify-content: center; align-items: flex-end; gap: 4%; }
+.gg-person-photo { flex: 0 1 auto; min-width: 0; }
+.gg-person-photos:has(.gg-person-photo:not([data-photo-off]) ~ .gg-person-photo:not([data-photo-off])) .gg-person-photo { flex: 0 1 46%; }
+.gg-person-photos:has(.gg-person-photo:not([data-photo-off]) ~ .gg-person-photo:not([data-photo-off])) .scroll-scale-img { max-width: 100%; max-height: 30vh; max-height: 30svh; }
+
+/* ---------- Extra pages (optional): a heading, a description and the host's photo at the end ---------- */
+/* Over the palace arch (hero6), the words kept inside the arch and the photo in a gold frame under them. */
+.extra-section .hero-content.extra-content { margin-top: 0; padding: 0 4px; max-width: 80%; display: flex; flex-direction: column; align-items: center; }
+.extra-section .extra-title { margin-bottom: 0; line-height: 1.15; }
+.extra-section .divider-line { margin: 14px auto 16px; }
+.extra-section .extra-title.sb-empty + .divider-line { display: none; }
+.extra-section .extra-text { margin: 0; font-family: var(--sb-font-text); font-size: clamp(.92rem, 4.4vw, 1.05rem); font-weight: 500; line-height: 1.55; color: #800000; }
+body[data-lang='en'] .extra-section .extra-text { font-size: clamp(.95rem, 4.5vw, 1.1rem); line-height: 1.45; }
+/* The gold frame trims the photo, so moving or zooming it in the editor stays inside the frame. */
+.extra-photo {
+    margin-top: 20px; max-width: 100%; border: 3px solid #c9a24a; border-radius: 14px; overflow: hidden; background: #fdf6e3;
+    box-shadow: 0 0 0 4px #fdf6e3, 0 0 0 5px #c9a24a, 0 12px 26px rgba(128, 0, 0, .25);
+}
+/* Its limits are in screen units, not %, so the frame hugs the photo (a % would leave a gap at its side). */
+.extra-photo img { display: block; width: auto; height: auto; max-width: min(260px, 64vw); max-height: 36vh; max-height: 36svh; }
+.extra-text.sb-empty + .extra-photo { margin-top: 4px; }
+/* Extra page 1: the photo is a cut-out standing at the bottom, like the couple on the other pages. The page keeps the
+   room under the arch above the words and the photo's room under them (as the first page does); without a photo the
+   words sit in the middle. */
+.sb .extra-cutout { padding: 13vh 20px calc(min(38vh, 300px) + 2vh); padding: 13svh 20px calc(min(38svh, 300px) + 2svh); }
+.extra-cutout .scroll-scale-img { max-height: 38vh; max-height: 38svh; }
+.sb .extra-cutout:has(> .bottom-scroll-container[data-photo-off]) { padding-bottom: 13vh; padding-bottom: 13svh; }
+
+/* ---------- Thank you ---------- */
+.thankyou-section { background-image: url('../images/entry/thankyou.webp'); background-position: center; background-size: cover; }
+.thankyou-section .hero-content { margin-top: -51px; padding: 55px 9px; max-width: 95%; }
+.thank-text { font-family: var(--sb-font-text); color: #800000; font-size: clamp(.88rem, 4.1vw, 1rem); font-weight: 600; }
+body[data-lang='en'] .thank-text { font-size: clamp(.95rem, 4.5vw, 1.1rem); }
+.divider-line { width: 60px; height: 2px; background: #d8a7a7; margin: 20px auto; }
+/* The family names: --size is "Size of the family names" (− and + in the editor; 1 by default). */
+.thankyou-section .hero-content .names { font-size: calc(clamp(1.05rem, 5.2vw, 1.3rem) * var(--size, 1)); letter-spacing: 1px; }
+body[data-lang='en'] .thankyou-section .hero-content .names { font-size: calc(clamp(1.1rem, 5.4vw, 1.35rem) * var(--size, 1)); font-weight: 600; letter-spacing: .5px; line-height: 1.4; }
+/* Two columns: with a second column of names, both columns stand side by side in a smaller size (each centred). */
+.thankyou-section .names .gg-names-col { display: block; }
+.thankyou-section .hero-content .names:has(> .gg-names-right:not(.sb-empty)) {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; align-items: start; margin-bottom: 1.4rem;
+    font-size: calc(clamp(.86rem, 4.1vw, 1.02rem) * var(--size, 1)); letter-spacing: .3px;
+}
+body[data-lang='en'] .thankyou-section .hero-content .names:has(> .gg-names-right:not(.sb-empty)) { font-size: calc(clamp(.9rem, 4.3vw, 1.06rem) * var(--size, 1)); letter-spacing: 0; }
+/* A heading under the names with the families below it (both optional), e.g. आपले स्नेहांकित: पाटील परिवार आणि काळे परिवार. */
+.thankyou-section .gg-thanks-heading2 { margin: 0 0 4px; font-family: var(--sb-font-title); font-size: clamp(1.2rem, 5.8vw, 1.45rem); font-weight: 700; line-height: 1.35; color: #800000; }
+body[data-lang='en'] .thankyou-section .gg-thanks-heading2 { font-size: clamp(1.5rem, 7.2vw, 1.85rem); font-weight: 600; line-height: 1.2; }
+.thankyou-section .gg-thanks-families { margin: 0 auto; max-width: 320px; font-family: var(--sb-font-text); font-size: clamp(.92rem, 4.4vw, 1.05rem); font-weight: 600; line-height: 1.5; color: #800000; }
+.contact { color: #800000; }
+
+/* ---------- Music button ---------- */
+.sb #audio-controls { bottom: 30px; right: max(30px, calc(50% - 220px)); width: 50px; height: 50px; background: var(--secondary-color); box-shadow: 0 4px 15px rgba(0, 0, 0, .2); }
+
+/* ---------- Brass doors: slide apart over the mandap ---------- */
+#door-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100vh; height: 100svh; z-index: 9999; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden;
+    background: url('../images/entry/bg.webp') center / cover; background-blend-mode: multiply;
+}
+#door-overlay:focus-visible { outline: 3px solid #edc968; outline-offset: -6px; }
+/* Each door fills its half of the screen from top to bottom (tall phones used to show the floor under them). */
+.door { position: absolute; top: 0; width: 50%; height: 100%; background-repeat: no-repeat; background-size: 100% 100%; transition: transform 1.5s cubic-bezier(.645, .045, .355, 1); }
+.door-left { left: 0; transform-origin: left; background-image: url('../images/entry/door-left.webp'); }
+.door-right { right: 0; transform-origin: right; background-image: url('../images/entry/door-right.webp'); }
+.door-badge {
+    width: 150px; height: 150px; position: relative; z-index: 10000; border-radius: 50%; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; box-shadow: 0 0 30px rgba(0, 0, 0, .5); text-align: center;
+    transition: opacity .5s ease, transform .5s ease; animation: gg-badge-glow 2s infinite;
+}
+.door-badge img { height: 200px; width: auto; max-width: none; }
+@keyframes gg-badge-glow { 0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, .4); } 50% { box-shadow: 0 0 40px rgba(212, 175, 55, .8); } }
+#door-overlay.open .door-left { transform: translateX(-100%); }
+#door-overlay.open .door-right { transform: translateX(100%); }
+#door-overlay.open .door-badge { opacity: 0; transform: scale(.5); pointer-events: none; animation: none; }
+
+/* Film: the doors slide open slowly at --door-start. */
+@keyframes gg-door-left { from { transform: none; } to { transform: translateX(-100%); } }
+@keyframes gg-door-right { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes gg-badge-out { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.5); } }
+html.sb-film .door-left { animation: gg-door-left var(--door-dur) cubic-bezier(.55, .05, .35, 1) var(--door-start) both; }
+html.sb-film .door-right { animation: gg-door-right var(--door-dur) cubic-bezier(.55, .05, .35, 1) var(--door-start) both; }
+html.sb-film .door-badge { animation: gg-badge-glow 2s infinite, gg-badge-out 1.1s ease-in var(--door-start) both; }
+/* The overlay carries the mandap background behind the doors, so it fades out as they finish opening. */
+@keyframes gg-overlay-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+html.sb-film #door-overlay { animation: gg-overlay-out .5s ease calc(var(--door-start) + var(--door-dur) - .5s) both; }
+
+/* ---------- From the Shubhankar & Gauri design ---------- */
+/* "You are invited" plaque on the door screen; it leaves with the badge when the doors open. */
+.invited-badge { position: absolute; left: 50%; bottom: 7%; width: 78%; max-width: 340px; z-index: 10000; transform: translateX(-50%); transition: opacity .5s ease, transform .5s ease; pointer-events: none; }
+.invited-badge img { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .55)); animation: gg-invited-float 2.6s ease-in-out infinite; }
+#door-overlay.open .invited-badge { opacity: 0; transform: translateX(-50%) scale(.5); }
+@keyframes gg-invited-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes gg-invited-out { from { opacity: 1; transform: translateX(-50%); } to { opacity: 0; transform: translateX(-50%) scale(.5); } }
+html.sb-film .invited-badge { animation: gg-invited-out 1.1s ease-in var(--door-start) both; }
+
+/* Shri Ganesh above the blessing. */
+.ganesh-icon { width: 64px; height: 64px; width: clamp(44px, 7.6svh, 64px); height: clamp(44px, 7.6svh, 64px); margin: 0 auto 6px; }
+.ganesh-icon img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 2px 4px rgba(128, 0, 0, .25)); }
+
+/* The wedding date under a scratch card, then a countdown. */
+.gg-scratch { display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; position: relative; z-index: 8; }
+.gg-scratch-card { position: relative; display: inline-block; border-radius: 12px; overflow: hidden; min-width: min(250px, 100%); max-width: 100%; margin: 0 auto; }
+.gg-scratch-card .date-text { margin: 0; padding: 10px 22px; white-space: nowrap; font-size: clamp(1.35rem, 7vw, 2rem); text-align: center; }
+#gg-scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; transition: opacity .6s ease, transform .6s ease; }
+#gg-scratch-canvas.cleared { opacity: 0; transform: scale(1.15); pointer-events: none; }
+.gg-scratch-card.revealed { overflow: visible; animation: gg-date-pop 1s ease-out .2s both, gg-date-glow 2.4s ease-in-out 1.2s infinite; }
+.gg-scratch-hint { font-family: var(--sb-font-text); color: #800000; font-size: .8rem; margin: 8px 0 0; animation: gg-hint-bob 1.6s ease-in-out infinite; transition: opacity .4s ease; }
+.gg-scratch-hint.hide { opacity: 0; height: 0; margin: 0; overflow: hidden; }
+body[data-scratch='off'] #gg-scratch-canvas, body[data-scratch='off'] .gg-scratch-hint { display: none; }
+/* The scratch card and the countdown take the place of the scroll arrows on the first page. */
+body[data-scratch='on'] .start-section .arrows, .start-section:has(.gg-countdown.show) .arrows { display: none; }
+.gg-countdown { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; opacity: 0; max-height: 0; overflow: hidden; transform: translateY(12px); transition: opacity .8s ease, transform .8s ease, max-height .8s ease; }
+.gg-countdown.show { opacity: 1; max-height: 90px; transform: translateY(0); }
+.gg-cd-box { width: 56px; padding: 6px 0 4px; border-radius: 10px; background: linear-gradient(160deg, #8b0a1a, #5c0010); border: 1px solid #edc968; box-shadow: 0 4px 10px rgba(128, 0, 0, .3); display: flex; flex-direction: column; align-items: center; }
+.gg-cd-num { font-family: var(--sb-font-text); font-weight: 700; font-size: 1.3rem; line-height: 1.1; color: #edc968; }
+.gg-cd-num.tick { animation: gg-cd-tick .4s ease-out; }
+.gg-cd-label { font-family: var(--sb-font-text); font-size: .65rem; color: #fbe9c6; }
+.gg-cd-done { display: none; width: 100%; font-family: var(--sb-font-text); color: #800000; font-weight: 600; margin: 0; }
+.gg-countdown.done .gg-cd-box { display: none; }
+.gg-countdown.done .gg-cd-done { display: block; }
+.gg-celebrate { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: min(100vw, 500px); height: 100vh; pointer-events: none; z-index: 9500; display: none; }
+.gg-celebrate.active { display: block; }
+@keyframes gg-date-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 70% { transform: scale(.97); } 100% { transform: scale(1); } }
+@keyframes gg-date-glow { 0%, 100% { filter: drop-shadow(0 0 2px rgba(212, 175, 55, .4)); } 50% { filter: drop-shadow(0 0 10px rgba(212, 175, 55, .95)); } }
+@keyframes gg-hint-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes gg-cd-tick { 0% { transform: translateY(-6px); opacity: .3; } 100% { transform: translateY(0); opacity: 1; } }
+/* Videos, PDFs and images show the date itself: the cover, hint, countdown and celebration are for the link. */
+html.sb-film .gg-scratch-hint, html.sb-film .gg-countdown, html.sb-film .gg-celebrate { display: none !important; }
+html.sb-film .gg-scratch-card { animation: none; }
+
+/* Folded hands and a last word of thanks at the end. */
+.namaskar { margin-top: 16px; text-align: center; }
+.namaskar-hands { display: inline-block; font-size: 3rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(128, 0, 0, .25)); animation: gg-namaskar 2.4s ease-in-out infinite; }
+.namaskar-text { font-family: var(--sb-font-text); color: #800000; font-size: 1.2rem; font-weight: 700; margin: 6px 0 0; }
+@keyframes gg-namaskar { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-4deg); } }
+
+/* ---------- Short screens (small phones, or a phone with the browser's bars showing) ---------- */
+@media (max-height: 720px) {
+    .sb .start-section.p-0 { padding-top: 11vh !important; padding-top: 11svh !important; padding-bottom: calc(min(32vh, 230px) + 2vh) !important; padding-bottom: calc(min(32svh, 230px) + 2svh) !important; }
+    #entry .scroll-scale-img { max-height: 32vh; max-height: 32svh; }
+    .scroll-scale-img { max-height: 40vh; max-height: 40svh; }
+    body:not([data-lang='en']) .entry-text .opening { line-height: 1.36; }
+    .entry-text .opening { margin-bottom: .3rem; }
+    .couplenames { margin-bottom: .2rem; line-height: 1.35; }
+    .gg-scratch-card .date-text { padding: 6px 18px; }
+    .gg-scratch-hint { margin-top: 4px; }
+    .hero-content { padding-top: 34px; padding-bottom: 34px; }
+    .hero-content h3 { margin-bottom: 1.3rem; }
+    .hero-content h1 { margin-bottom: .7rem; }
+    .sb-place { margin-top: 7px; }
+    .sb-place-btn { margin-top: 4px; }
+    .extra-photo img { max-height: 30vh; max-height: 30svh; }
+    .extra-section .divider-line { margin: 10px auto 12px; }
+    .sb .extra-cutout { padding-top: 11vh; padding-top: 11svh; padding-bottom: calc(min(32vh, 240px) + 2vh); padding-bottom: calc(min(32svh, 240px) + 2svh); }
+    .extra-cutout .scroll-scale-img { max-height: 32vh; max-height: 32svh; }
+}
+
+/* ---------- Venue pages: an optional message at the top and a closing line at the end ---------- */
+.address-section .venue-message { margin: 0 auto 8px; max-width: 300px; font-family: var(--sb-font-text); font-size: clamp(1rem, 4.6vw, 1.15rem); font-weight: 600; line-height: 1.4; color: #800000; }
+body.sb:not([data-lang='en']) .address-section .venue-message { line-height: 1.6; }
+/* The closing: a small heading ("With best compliments from") and the family under it, lighter. */
+.address-section .venue-closing { margin: 18px auto 0; max-width: 300px; }
+.address-section .venue-footer-heading { margin: 0; font-family: var(--sb-font-title, var(--sb-font-text)); font-size: clamp(1.05rem, 5vw, 1.25rem); font-weight: 700; line-height: 1.35; color: #800000; }
+.address-section .venue-footer { margin: 2px 0 0; font-family: var(--sb-font-text); font-size: clamp(.95rem, 4.4vw, 1.05rem); font-weight: 400; line-height: 1.45; color: #800000; white-space: pre-line; }
+
+/* ---------- A page whose bottom photo is hidden ("Hide picture"): its words sit in the middle of the page ---------- */
+.sb-scene:has(> .bottom-scroll-container[data-photo-off]) > .hero-content,
+.person-section:not(:has(.gg-person-photo:not([data-photo-off]))) > .hero-content { margin-top: 0 !important; }
+/* The first page keeps its room above the words (under the arch) and the same room under them. */
+.sb .start-section.p-0:has(> .bottom-scroll-container[data-photo-off]) { padding-bottom: 13vh !important; padding-bottom: 13svh !important; }
+@media (max-height: 720px) {
+    .sb .start-section.p-0:has(> .bottom-scroll-container[data-photo-off]) { padding-bottom: 11vh !important; padding-bottom: 11svh !important; }
+}
+
+/* ---------- English headings in a lettering of the host's own (serif or sans, wider than the design's script) ---------- */
+body.sb[data-lang='en']:not([data-text-font-en='design']) .hero-content h1 { font-size: clamp(1.65rem, 7.8vw, 2.05rem); line-height: 1.15; }
+body.sb[data-lang='en']:not([data-text-font-en='design']) .thankyou-section .gg-thanks-heading2 { font-size: clamp(1.15rem, 5.4vw, 1.35rem); }
+body.sb[data-lang='en']:not([data-text-font-en='design']) .address-section .venue-footer-heading { font-size: clamp(.98rem, 4.6vw, 1.12rem); }
+
+/* ---------- Template additions: video intro, gallery page, music button reset ---------- */
+/* An intro video may take the couple photo's place on the first page. */
+#entry video.scroll-scale-img { max-width: 250px; max-height: 36vh; max-height: 36svh; width: auto; object-fit: contain; }
+@media (max-height: 720px) {
+    #entry video.scroll-scale-img { max-height: 32vh; max-height: 32svh; }
+}
+
+/* Optional gallery page (settings.showGallery + gallery.images). */
+.gg-gallery {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 330px; margin: 4px auto 0;
+}
+.gg-gallery img {
+    display: block; width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 2px solid #c9a24a;
+    border-radius: 10px; box-shadow: 0 0 0 3px #fdf6e3, 0 8px 18px rgba(128, 0, 0, .22); background: #fdf6e3;
+}
+.gg-gallery img:nth-child(4n + 2), .gg-gallery img:nth-child(4n + 3) { aspect-ratio: 4 / 5; }
+
+/* The thank-you page keeps its spacing with the optional WhatsApp button. */
+.thankyou-section .btn-directions { margin-top: 16px; }
+.sb .thankyou-section .btn-directions { font-size: .85rem; padding: 10px 24px; }

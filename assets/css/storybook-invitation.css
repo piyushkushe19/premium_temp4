@@ -1,0 +1,210 @@
+/*
+ * Storybook invitations: a door that opens onto animated scenes.
+ * One set of keyframes drives three outputs:
+ *   - the shared link: a scene's elements play when it scrolls into view (.sb-play);
+ *   - the video/PDF export: html.sb-film lays the scenes on one 390x844 phone stage and gives every
+ *     animation a start time on a single timeline, which the exporter pauses and steps frame by frame.
+ */
+
+/* ---------- Lettering: English uses the design's own script, Marathi & Hindi use Gotu ---------- */
+@font-face { font-family: 'Gotu'; src: url('../fonts/storybook/Gotu-Regular.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Great Vibes'; src: url('../fonts/storybook/GreatVibes-Regular.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Klaristha'; src: url('../fonts/storybook/Klaristha-Regular.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/storybook/PlayfairDisplay-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../fonts/storybook/Poppins-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../fonts/storybook/Poppins-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+/* As in the original designs: English body text in Klaristha, headings and names in Great Vibes. */
+body.sb[data-lang='mr'], body.sb[data-lang='hi'] {
+    --sb-font-text: 'Gotu', 'Noto Sans Devanagari', sans-serif;
+    --sb-font-title: 'Gotu', 'Noto Sans Devanagari', sans-serif;
+    --sb-font-names: 'Gotu', 'Noto Sans Devanagari', sans-serif;
+}
+body.sb[data-lang='en'] {
+    --sb-font-text: 'Klaristha', Georgia, serif;
+    --sb-font-title: 'Great Vibes', 'Klaristha', cursive;
+    --sb-font-names: 'Great Vibes', 'Klaristha', cursive;
+}
+
+/* Every text exists once per language; only the chosen language is shown. */
+/* Two-language invitations ("mr-en", "hi-en") show both. */
+body.sb:not([data-lang*='mr']) [data-l='mr'],
+body.sb:not([data-lang*='hi']) [data-l='hi'],
+body.sb:not([data-lang*='en']) [data-l='en'] { display: none !important; }
+body.sb [data-l] { white-space: pre-line; }
+/* What hosts may type in their text besides <br> (App\Support\InvitationText::html): words in bold, italic and the
+   like, and lines of their own (headings h1–h6, paragraphs, centred lines, quotes, lists, a rule), all in the text's
+   own lettering and colour unless the host gives a style. */
+body.sb [data-l] strong { font-weight: 700; }
+body.sb [data-l] em { font-style: italic; }
+body.sb [data-l] mark { padding: 0 .15em; border-radius: 3px; background: rgba(237, 201, 104, .45); color: inherit; }
+body.sb [data-l] .tx-big { font-size: 1.2em; }
+body.sb [data-l] :is(.tx-p, .tx-div, .tx-center, .tx-quote, .tx-ul, .tx-ol, .tx-h1, .tx-h2, .tx-h3, .tx-h4, .tx-h5, .tx-h6) { display: block; }
+body.sb [data-l] .tx-p { margin: .3em 0; }
+body.sb [data-l] .tx-center { text-align: center; }
+body.sb [data-l] .tx-quote { margin: .35em 1.2em; font-style: italic; }
+body.sb [data-l] :is(.tx-h1, .tx-h2, .tx-h3, .tx-h4, .tx-h5, .tx-h6) { font-weight: 700; line-height: 1.3; margin: .1em 0; }
+body.sb [data-l] .tx-h1 { font-size: 1.55em; }
+body.sb [data-l] .tx-h2 { font-size: 1.3em; }
+body.sb [data-l] .tx-h3 { font-size: 1.14em; }
+body.sb [data-l] .tx-h4 { font-size: 1.05em; }
+body.sb [data-l] .tx-h5 { font-size: .95em; }
+body.sb [data-l] .tx-h6 { font-size: .85em; letter-spacing: .04em; }
+body.sb [data-l] :is(.tx-ul, .tx-ol) { margin: .25em 0; padding: 0; list-style-position: inside; }
+body.sb [data-l] .tx-ul { list-style-type: disc; }
+body.sb [data-l] .tx-ol { list-style-type: decimal; counter-reset: list-item; }
+body.sb [data-l] .tx-li { display: list-item; }
+body.sb [data-l] .tx-hr { display: block; width: 60%; height: 0; margin: .5em auto; border-top: 1px solid currentColor; opacity: .45; }
+body.sb .sb-only-en, body.sb .sb-only-dev { display: none; }
+body.sb[data-lang='en'] .sb-only-en { display: revert; }
+body.sb:not([data-lang='en']) .sb-only-dev { display: revert; }
+body.sb .sb-empty { display: none !important; }
+
+/* A function's location under its date and time: a map pin and the place, then a small button that
+   opens Google Maps. Compact, as it shares the space above the couple's photo. Each design may set
+   --sb-place-width (e.g. between side decorations) and --sb-place for the text colour; the pin and
+   the button take the design's accent. */
+.sb .sb-place { display: block; width: fit-content; max-width: min(var(--sb-place-width, 300px), 100%); margin: 10px auto 0; text-align: center; }
+.sb .sb-place-text {
+    margin: 0; font-family: var(--sb-font-text); font-size: .88rem; font-weight: 500; line-height: 1.3;
+    color: var(--sb-place, var(--sb-accent, #800000));
+}
+.sb .sb-place .pin { display: inline-block; width: .85em; height: 1em; margin-right: 4px; color: var(--sb-accent, #800000); vertical-align: -.12em; }
+.sb .sb-place .pin svg { width: 100%; height: 100%; display: block; }
+.sb .sb-place-btn {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 4px 12px 4px 10px; border-radius: 999px;
+    background: var(--sb-accent, #800000); color: #fff; font-family: var(--sb-font-text); font-size: .72rem; font-weight: 500;
+    line-height: 1.35; letter-spacing: .02em; text-decoration: none; box-shadow: 0 3px 8px rgba(0, 0, 0, .18);
+}
+.sb .sb-place-btn:hover, .sb .sb-place-btn:focus { color: #fff; }
+.sb .sb-place-btn:active { transform: scale(.96); }
+.sb .sb-place-btn svg { width: 1em; height: 1em; flex: none; }
+
+/* The Bootstrap defaults and utilities the original designs were built on. :where() keeps them at
+   element-level specificity, as in Bootstrap, so each design's own rules still win. */
+.sb *, .sb *::before, .sb *::after { box-sizing: border-box; }
+:where(.sb) h1, :where(.sb) h2, :where(.sb) h3, :where(.sb) h4, :where(.sb) h5, :where(.sb) h6 { margin-top: 0; margin-bottom: .5rem; font-weight: 500; line-height: 1.2; }
+:where(.sb) h1 { font-size: calc(1.375rem + 1.5vw); }
+:where(.sb) h2 { font-size: calc(1.325rem + .9vw); }
+:where(.sb) h3 { font-size: calc(1.3rem + .6vw); }
+:where(.sb) h6 { font-size: 1rem; }
+:where(.sb) p { margin-top: 0; margin-bottom: 1rem; }
+:where(.sb) strong { font-weight: bolder; }
+:where(.sb) img, :where(.sb) svg { vertical-align: middle; }
+:where(.sb) img { max-width: 100%; }
+.sb .p-0 { padding: 0 !important; }
+.sb .pb-4 { padding-bottom: 1.5rem !important; }
+.sb .mb-4 { margin-bottom: 1.5rem !important; }
+.sb .mt-4 { margin-top: 1.5rem !important; }
+.sb .mb-2 { margin-bottom: .5rem !important; }
+.sb .mt-2 { margin-top: .5rem !important; }
+.sb .sb-row { display: flex; align-items: center; justify-content: center; }
+
+/* ---------- Entrance animations ---------- */
+@keyframes sb-up { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+@keyframes sb-down { from { opacity: 0; transform: translateY(-34px); } to { opacity: 1; transform: none; } }
+@keyframes sb-left { from { opacity: 0; transform: translateX(-100px); } to { opacity: 1; transform: none; } }
+@keyframes sb-right { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: none; } }
+@keyframes sb-rise { from { opacity: 0; transform: translateY(70px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes sb-zoom { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
+@keyframes sb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sb-unfold { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: none; } }
+@keyframes sb-reveal { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+/* Continuous motion once things are on screen. */
+@keyframes sb-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(1deg); } }
+@keyframes sb-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes sb-spin { from { transform: translate(-50%, -50%) rotate(0); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes sb-pulse { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(237, 201, 104, .35)); } 50% { transform: scale(1.05); filter: drop-shadow(0 0 22px rgba(237, 201, 104, .7)); } }
+@keyframes sb-arrow { 0%, 80%, 100% { opacity: 0; } 40% { opacity: 1; } }
+
+.sb .sb-float { animation: sb-float 5s ease-in-out infinite; }
+.sb .sb-float-slow { animation: sb-float 7s ease-in-out 1s infinite; }
+.sb .sb-sway { animation: sb-sway 6s ease-in-out infinite; transform-origin: top center; }
+
+.sb [data-anim] { opacity: 0; }
+.sb .sb-scene.sb-play [data-anim],
+html.sb-film .sb [data-anim] {
+    animation-duration: var(--sb-dur, 1s);
+    animation-timing-function: cubic-bezier(.215, .61, .355, 1);
+    animation-fill-mode: both;
+    animation-delay: calc(var(--sb-base, .15s) + var(--i, 0) * var(--sb-step, .3s));
+}
+.sb .sb-scene.sb-play [data-anim='up'], html.sb-film .sb [data-anim='up'] { animation-name: sb-up; }
+.sb .sb-scene.sb-play [data-anim='down'], html.sb-film .sb [data-anim='down'] { animation-name: sb-down; }
+.sb .sb-scene.sb-play [data-anim='left'], html.sb-film .sb [data-anim='left'] { animation-name: sb-left; }
+.sb .sb-scene.sb-play [data-anim='right'], html.sb-film .sb [data-anim='right'] { animation-name: sb-right; }
+.sb .sb-scene.sb-play [data-anim='rise'], html.sb-film .sb [data-anim='rise'] { animation-name: sb-rise; --sb-dur: 1.4s; }
+.sb .sb-scene.sb-play [data-anim='zoom'], html.sb-film .sb [data-anim='zoom'] { animation-name: sb-zoom; }
+.sb .sb-scene.sb-play [data-anim='fade'], html.sb-film .sb [data-anim='fade'] { animation-name: sb-fade; }
+.sb .sb-scene.sb-play [data-anim='unfold'], html.sb-film .sb [data-anim='unfold'] { animation-name: sb-unfold; }
+.sb .sb-scene.sb-play [data-anim='reveal'], html.sb-film .sb [data-anim='reveal'] { animation-name: sb-reveal; --sb-dur: 1.6s; }
+
+/* ---------- "Scroll down" hint (link only) ----------
+   On the first page, in the empty space under the date: the words and a small down arrow that bobs a little, on the
+   page itself (no background, the design's colour). A tap scrolls to the next page. */
+.sb .sb-scroll-hint {
+    display: flex; flex-direction: column; align-items: center; gap: 0; width: max-content; max-width: 100%; margin: 14px auto 0;
+    padding: 2px 10px; border: 0; background: none; box-shadow: none; color: var(--sb-accent, #800000); cursor: pointer;
+    font: 600 .82rem/1.25 var(--sb-font-text, sans-serif); letter-spacing: .02em; -webkit-tap-highlight-color: transparent;
+}
+body.sb:not([data-lang^='en']) .sb-scroll-hint { font-size: .86rem; letter-spacing: 0; }
+.sb .sb-scroll-hint.sb-empty { display: none; }
+.sb .sb-scroll-hint-icon { width: 18px; height: 18px; margin-top: -1px; animation: sb-hint-bob 1.6s ease-in-out infinite; }
+@keyframes sb-hint-bob { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .sb .sb-scroll-hint-icon { animation: none; } }
+/* Short screens: the words and the arrow on one line, closer to the date, so the couple's photo keeps its room. */
+@media (max-height: 700px) {
+    .sb .sb-scroll-hint { flex-direction: row; gap: 3px; margin-top: 4px; }
+    .sb .sb-scroll-hint-icon { width: 16px; height: 16px; margin-top: 0; }
+}
+
+/* ---------- Music button ---------- */
+.sb #audio-controls {
+    position: fixed; bottom: 26px; right: max(18px, calc(50% - 230px)); z-index: 9990;
+    width: 48px; height: 48px; border: 0; border-radius: 50%; display: none; align-items: center; justify-content: center;
+    background: var(--sb-accent, #800000); color: #fff; box-shadow: 0 4px 15px rgba(0, 0, 0, .35); cursor: pointer;
+}
+.sb #audio-controls svg { width: 22px; height: 22px; }
+.sb #audio-controls .sb-muted { display: none; }
+.sb #audio-controls.is-muted .sb-muted { display: block; }
+.sb #audio-controls.is-muted .sb-playing { display: none; }
+body.sb.no-music #audio-controls { display: none !important; }
+
+/* ---------- Film stage (video, PDF and PNG) ----------
+   The stage is a real phone screen (390 x 844, as on an iPhone 14/15), the same size as the
+   site's phone previews, so every scene keeps the exact layout guests see on the link. */
+html.sb-film, html.sb-film body { width: 390px !important; height: 844px !important; min-height: 0 !important; overflow: hidden !important; margin: 0 !important; background: #000; }
+html.sb-film body { display: block !important; }
+html.sb-film .sb .app-wrapper { width: 390px !important; max-width: none !important; height: 844px !important; overflow: hidden !important; position: relative; box-shadow: none; }
+html.sb-film .sb .sb-scene {
+    position: absolute !important; inset: 0; width: 390px !important; height: 844px !important; min-height: 0 !important; margin: 0 !important;
+    /* A scene fades in at its start, stays as long as it is given (--scene-dur, fitted to the song) and fades
+       out as the next one fades in; the fades always take --scene-fade, however long the scene stays. */
+    opacity: 0;
+    animation: sb-scene-in var(--scene-fade, .6s) linear var(--scene-start, 0s) both,
+        sb-scene-out var(--scene-fade, .6s) linear calc(var(--scene-start, 0s) + var(--scene-dur, 7s) - var(--scene-fade, .6s)) forwards;
+}
+html.sb-film .sb .sb-scene.sb-last { animation: sb-scene-in var(--scene-fade, .6s) linear var(--scene-start, 0s) both; }
+html.sb-film .sb .sb-scene [data-anim] { animation-delay: calc(var(--scene-start, 0s) + var(--sb-base, .5s) + var(--i, 0) * var(--sb-step, .42s)); }
+html.sb-film .sb #entry { --sb-base: 2.3s; }
+html.sb-film .sb #door-overlay { height: 844px; }
+html.sb-film .sb .door { transition: none; }
+/* Only for tapping on the link: music button, scroll arrows, the map, its route button and the
+   scratch card. The wedding date stays, shown as plain text. */
+html.sb-film .sb #audio-controls, html.sb-film .sb .arrows, html.sb-film .sb .sb-scroll-hint, html.sb-film:not(.sb-pdf) .sb .map-container,
+html.sb-film:not(.sb-pdf) .sb .btn-directions, html.sb-film:not(.sb-pdf) .sb .sb-place-btn,
+html.sb-film .sb .scratch-cover { display: none !important; }
+/* PDF pages can be tapped, so the route and Google Maps buttons stay (the live map itself cannot be printed). */
+html.sb-film.sb-pdf .sb .map-container { box-shadow: none !important; }
+html.sb-film.sb-pdf .sb .map-container iframe { display: none !important; }
+html.sb-film .sb .scratch-container { background: none !important; box-shadow: none !important; border-radius: 0 !important; width: auto !important; height: auto !important; overflow: visible !important; }
+@keyframes sb-scene-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sb-scene-out { from { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    html:not(.sb-film) .sb [data-anim] { opacity: 1 !important; animation: none !important; }
+    html:not(.sb-film) .sb .sb-float, html:not(.sb-film) .sb .sb-float-slow, html:not(.sb-film) .sb .sb-sway { animation: none !important; }
+}
+/* A picture the host chose to hide in the editor ("Hide picture"). */
+.sb [data-photo-off] { display: none !important; }

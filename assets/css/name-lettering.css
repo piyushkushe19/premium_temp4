@@ -1,0 +1,32 @@
+/* Lettering for the couple's names in Marathi and Hindi: the host's choice ("names-font") sets
+   body[data-names-font]; designs use var(--names-dev) and var(--names-dev-weight) for the names.
+   Kalam, Yatra One, Rozha One and Gotu join the letters under one top line and draw joined letters
+   (द्ध, क्ष, ज्ञ, श्र) whole. Amita (a Golden Gate choice) does too, except द्ध, which it writes as two letters.
+   The faces have their own names ("Names …"): a page that also defines "Yatra One" from another file
+   would otherwise mix two files in one word and break its joined letters. */
+@font-face { font-family: 'Names Kalam'; src: url('../fonts/storybook/Kalam-Bold-Devanagari.woff2') format('woff2'); font-weight: 700; font-display: swap;
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: 'Names Kalam'; src: url('../fonts/storybook/Kalam-Bold-Latin.woff2') format('woff2'); font-weight: 700; font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: 'Names Yatra One'; src: url('../fonts/storybook/YatraOne-Devanagari.woff2') format('woff2'); font-display: swap;
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: 'Names Yatra One'; src: url('../fonts/storybook/YatraOne-Latin.woff2') format('woff2'); font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: 'Names Rozha One'; src: url('../fonts/storybook/RozhaOne-Devanagari.woff2') format('woff2'); font-display: swap;
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: 'Names Rozha One'; src: url('../fonts/storybook/RozhaOne-Latin.woff2') format('woff2'); font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: 'Names Gotu'; src: url('../fonts/storybook/Gotu-Regular.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Names Amita'; src: url('../fonts/storybook/Amita-Bold-Devanagari.woff2') format('woff2'); font-weight: 700; font-display: swap;
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: 'Names Amita'; src: url('../fonts/storybook/Amita-Bold-Latin.woff2') format('woff2'); font-weight: 700; font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+
+body { --names-dev: 'Names Gotu', 'Gotu', 'Noto Sans Devanagari', sans-serif; --names-dev-weight: 400; }
+body[data-names-font='kalam'] { --names-dev: 'Names Kalam', 'Names Gotu', cursive; --names-dev-weight: 700; }
+body[data-names-font='yatra'] { --names-dev: 'Names Yatra One', 'Names Gotu', serif; --names-dev-weight: 400; }
+body[data-names-font='rozha'] { --names-dev: 'Names Rozha One', 'Names Gotu', serif; --names-dev-weight: 400; }
+body[data-names-font='amita'] { --names-dev: 'Names Amita', 'Names Gotu', cursive; --names-dev-weight: 700; }
+/* Amita's rules for text marked as Marathi (lang="mr") pull joined letters apart (अक्षता becomes क् + ष), and its
+   default rules write them whole, so the names use those: -webkit-locale in Chrome and Safari, the other in Firefox. */
+body[data-names-font='amita'] .couplenames { -webkit-locale: 'hi'; font-language-override: 'HIN'; }

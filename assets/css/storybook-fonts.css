@@ -1,0 +1,55 @@
+/* Lettering choices for Golden Gate and Purple Peacock (config/storybook-fonts.php; the editor's "Language & lettering").
+   The host's choices set body[data-names-font], [data-names-font-en], [data-text-font] and [data-text-font-en]:
+   - names: the couple's names and the groom's and the bride's names (var(--names-dev) in Marathi & Hindi, with
+     css/name-lettering.css; var(--sb-font-names) in English);
+   - text: headings and every other line (var(--sb-font-title) and var(--sb-font-text)).
+   The faces have names of their own ("Names …", "Text …"), so they never mix with another file of the same font, which
+   would break joined letters. Amita, Eczar, Mukta and Baloo 2 are their complete fonts: the cut-down web versions leave
+   out the joined letters (श्र, द्ध and क्ष showed with a halant). A page downloads only the fonts it shows. All are
+   under the SIL Open Font License. */
+
+/* ---------- Marathi & Hindi names: Amita, Eczar, Tiro Devanagari Marathi (Kalam, Yatra One, Rozha One, Gotu: name-lettering.css) ---------- */
+@font-face { font-family: 'Names Amita'; src: url('../fonts/storybook/Amita-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Names Eczar'; src: url('../fonts/storybook/Eczar-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Names Tiro Marathi'; src: url('../fonts/storybook/TiroDevanagariMarathi-Devanagari.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: 'Names Tiro Marathi'; src: url('../fonts/storybook/TiroDevanagariMarathi-Latin.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+body[data-names-font='amita'] { --names-dev: 'Names Amita', 'Names Gotu', cursive; --names-dev-weight: 700; }
+body[data-names-font='eczar'] { --names-dev: 'Names Eczar', 'Names Gotu', serif; --names-dev-weight: 600; }
+body[data-names-font='tiro'] { --names-dev: 'Names Tiro Marathi', 'Names Gotu', serif; --names-dev-weight: 400; }
+
+/* ---------- English names ---------- */
+@font-face { font-family: 'Names Parisienne'; src: url('../fonts/storybook/Parisienne-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Names Pinyon Script'; src: url('../fonts/storybook/PinyonScript-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Names Dancing Script'; src: url('../fonts/storybook/DancingScript-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Names Dancing Script'; src: url('../fonts/storybook/DancingScript-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+body.sb[data-lang='en'][data-names-font-en='parisienne'] { --sb-font-names: 'Names Parisienne', 'Great Vibes', cursive; }
+body.sb[data-lang='en'][data-names-font-en='pinyon'] { --sb-font-names: 'Names Pinyon Script', 'Great Vibes', cursive; }
+body.sb[data-lang='en'][data-names-font-en='dancing'] { --sb-font-names: 'Names Dancing Script', 'Great Vibes', cursive; }
+
+/* ---------- Marathi & Hindi headings and text ---------- */
+@font-face { font-family: 'Text Mukta'; src: url('../fonts/storybook/Mukta-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Text Mukta'; src: url('../fonts/storybook/Mukta-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Text Tiro Marathi'; src: url('../fonts/storybook/TiroDevanagariMarathi-Devanagari.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: 'Text Tiro Marathi'; src: url('../fonts/storybook/TiroDevanagariMarathi-Latin.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: 'Text Baloo 2'; src: url('../fonts/storybook/Baloo2-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Text Baloo 2'; src: url('../fonts/storybook/Baloo2-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Text Amita'; src: url('../fonts/storybook/Amita-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Text Amita'; src: url('../fonts/storybook/Amita-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+body.sb:not([data-lang='en'])[data-text-font='mukta'] { --sb-font-text: 'Text Mukta', 'Gotu', sans-serif; --sb-font-title: 'Text Mukta', 'Gotu', sans-serif; }
+body.sb:not([data-lang='en'])[data-text-font='tiro'] { --sb-font-text: 'Text Tiro Marathi', 'Gotu', serif; --sb-font-title: 'Text Tiro Marathi', 'Gotu', serif; }
+body.sb:not([data-lang='en'])[data-text-font='baloo'] { --sb-font-text: 'Text Baloo 2', 'Gotu', sans-serif; --sb-font-title: 'Text Baloo 2', 'Gotu', sans-serif; }
+body.sb:not([data-lang='en'])[data-text-font='amita'] { --sb-font-text: 'Text Amita', 'Gotu', cursive; --sb-font-title: 'Text Amita', 'Gotu', cursive; }
+
+/* ---------- English headings and text ---------- */
+@font-face { font-family: 'Text Cormorant'; src: url('../fonts/storybook/CormorantGaramond-Medium.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Text Cormorant'; src: url('../fonts/storybook/CormorantGaramond-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Text Cormorant'; src: url('../fonts/storybook/CormorantGaramond-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Text Cormorant'; src: url('../fonts/storybook/CormorantGaramond-SemiBold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Text Cormorant'; src: url('../fonts/storybook/CormorantGaramond-MediumItalic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Text Playfair'; src: url('../fonts/storybook/PlayfairDisplay-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Text Playfair'; src: url('../fonts/storybook/PlayfairDisplay-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Text Poppins'; src: url('../fonts/storybook/Poppins-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Text Poppins'; src: url('../fonts/storybook/Poppins-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+body.sb[data-lang='en'][data-text-font-en='cormorant'] { --sb-font-text: 'Text Cormorant', Georgia, serif; --sb-font-title: 'Text Cormorant', Georgia, serif; }
+body.sb[data-lang='en'][data-text-font-en='playfair'] { --sb-font-text: 'Text Playfair', Georgia, serif; --sb-font-title: 'Text Playfair', Georgia, serif; }
+body.sb[data-lang='en'][data-text-font-en='poppins'] { --sb-font-text: 'Text Poppins', Arial, sans-serif; --sb-font-title: 'Text Poppins', Arial, sans-serif; }

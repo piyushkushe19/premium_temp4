@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wedding Invitation</title>
+    <meta name="description" content="A wedding invitation.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#5c0010">
+    <link rel="stylesheet" href="assets/css/storybook-invitation.css">
+    <link rel="stylesheet" href="assets/css/name-lettering.css">
+    <link rel="stylesheet" href="assets/css/storybook-fonts.css">
+    <link rel="stylesheet" href="assets/css/template.css">
+</head>
+<body class="sb doors-locked" data-photo-free data-lang="mr" data-names-font="kalam"
+      data-names-font-en="design" data-text-font="design" data-text-font-en="design" data-scratch="on">
+
+<div class="app-wrapper">
+    <div id="door-overlay" role="button" tabindex="0" aria-label="Open the invitation">
+        <div class="door door-left"></div>
+        <div class="door door-right"></div>
+        <div class="door-badge"><img id="door-badge-img" src="assets/images/entry/badge.webp" alt=""></div>
+        <div class="invited-badge"><img id="invited-badge-img" src="assets/images/entry/invited.webp" alt=""></div>
+    </div>
+
+    <!-- Scenes are built from data/invitation.json by js/invitation.js -->
+    <div id="scenes"></div>
+</div>
+
+<canvas class="gg-celebrate" aria-hidden="true"></canvas>
+
+<audio id="bg-audio" loop preload="none"></audio>
+<button id="audio-controls" type="button" aria-label="Music">
+    <svg class="sb-playing" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg>
+    <svg class="sb-muted" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3Zm18.6 6.2-1.4 1.4-2.7-2.7-2.7 2.7-1.4-1.4 2.7-2.7-2.7-2.7 1.4-1.4 2.7 2.7 2.7-2.7 1.4 1.4-2.7 2.7 2.7 2.7Z"/></svg>
+</button>
+
+<script src="js/invitation.js"></script>
+</body>
+</html>
